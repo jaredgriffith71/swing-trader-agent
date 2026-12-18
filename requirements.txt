@@ -1,0 +1,12 @@
+alpaca-py
+anthropic
+langchain-anthropic
+langchain-core
+langgraph
+python-telegram-bot
+apscheduler
+psycopg2-binary
+sqlalchemy
+pandas
+python-dotenv
+pytz

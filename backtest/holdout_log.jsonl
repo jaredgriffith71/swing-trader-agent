@@ -1,0 +1,5 @@
+{"at": "2026-11-17T21:30:03", "name": "live-engine-check", "purpose": "compare A1/D1 daily approximations with live trades"}
+{"at": "2026-11-17T21:38:00", "name": "live-engine-check", "purpose": "compare A1/D1 daily approximations with live trades"}
+{"at": "2026-11-17T21:38:48", "name": "SPY", "purpose": "spy-drawdown-regime-check", "note": "benchmark drawdowns per segment, no strategy results"}
+{"at": "2026-11-17T21:40:56", "name": "live-engine-check", "purpose": "compare A1/D1 daily approximations with live trades"}
+{"at": "2026-11-17T21:51:29", "name": "live-engine-check", "purpose": "compare A1/D1 daily approximations with live trades"}

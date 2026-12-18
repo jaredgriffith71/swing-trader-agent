@@ -1,0 +1,50 @@
+{
+  "locked": true,
+  "locked_on": "2026-11-17",
+  "based_on_commit": "c5065dbdad9a7ef6de8a7b865d9b8eef4323ae4e",
+  "based_on": "reports/exit_configs.md — random-entry controls only, no strategy results; chosen as the robust region (no fixed stop, 10-day time exit) judged against exposure-matched equal weight in both in-sample and validation",
+  "applies_to": "every strategy except rebalance-based ones (Strategy.rebalance = true), which keep their own rebalance exits",
+  "signal_exits": "disabled under the set — a position leaves only by the rules below",
+  "configs": {
+    "A": {
+      "description": "10-trading-day time exit",
+      "time_exit": {
+        "trading_days": 10,
+        "rule": "entry at the open of trading day 0 (the day after the signal); exit at the close of trading day 10 after the entry day; if that day has no bar, at the next close that has one"
+      },
+      "stop": null,
+      "target": null
+    },
+    "B": {
+      "description": "A plus a 1.5x ATR stop",
+      "time_exit": {
+        "trading_days": 10,
+        "rule": "same as A"
+      },
+      "stop": {
+        "type": "atr",
+        "atr_period": 14,
+        "atr_method": "simple 14-day mean of true range, true range = max(high - low, |high - prior close|, |low - prior close|)",
+        "multiplier": 1.5,
+        "placement": "stop = entry fill price - 1.5 x ATR14 as of the signal day's close (signal-day data only); fixed for the life of the position, never trailed",
+        "fills": "intraday touch fills at the stop price less 0.3% stop slippage; a gap through the stop fills at that day's open less 0.1%",
+        "no_atr": "if ATR14 isn't available on the signal day, the entry is skipped"
+      },
+      "target": null
+    }
+  },
+  "costs": {
+    "ranking": {"fill_slippage": 0.001, "intraday_stop_slippage": 0.003},
+    "information_only": [
+      {"name": "0.1% stops", "fill_slippage": 0.001, "intraday_stop_slippage": 0.001},
+      {"name": "low cost", "fill_slippage": 0.0003, "intraday_stop_slippage": 0.0015}
+    ]
+  },
+  "trials": "each strategy variant run under A and under B counts as 2 trials",
+  "reference_not_candidate": {
+    "name": "live bracket",
+    "stop_pct": 0.018,
+    "target_pct": 0.04,
+    "note": "the live bot's exits; shown in every family report as a reference to beat, never selectable and not counted as a trial"
+  }
+}
